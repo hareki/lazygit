@@ -646,6 +646,8 @@ type KeybindingFilesConfig struct {
 	CopyFileInfoToClipboard  Keybinding `yaml:"copyFileInfoToClipboard"`
 	CollapseAll              Keybinding `yaml:"collapseAll"`
 	ExpandAll                Keybinding `yaml:"expandAll"`
+	CollapseDirectory        Keybinding `yaml:"collapseDirectory"`
+	ExpandDirectory          Keybinding `yaml:"expandDirectory"`
 }
 
 type KeybindingBranchesConfig struct {
@@ -1139,6 +1141,8 @@ func GetDefaultConfigForPlatform(platform string) *UserConfig {
 				CopyFileInfoToClipboard:  defaultKeybinding("y"),
 				CollapseAll:              defaultKeybinding("-"),
 				ExpandAll:                defaultKeybinding("="),
+				CollapseDirectory:        defaultKeybinding("<left>"),
+				ExpandDirectory:          defaultKeybinding("<right>"),
 			},
 			Branches: KeybindingBranchesConfig{
 				CopyPullRequestURL:       defaultKeybinding("<ctrl+y>"),
