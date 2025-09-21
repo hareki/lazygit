@@ -49,6 +49,7 @@ import (
 	"github.com/jesseduffield/lazygit/pkg/utils"
 	"github.com/samber/lo"
 	"github.com/sasha-s/go-deadlock"
+	"github.com/stefanhaller/tcell/v3"
 )
 
 const StartupPopupVersion = 5
@@ -999,6 +1000,23 @@ func (gui *Gui) Run(startArgs appTypes.StartArgs) error {
 	}
 
 	gui.g = g
+	// Apply configured cursor style if specified
+	switch strings.ToLower(gui.Config.GetUserConfig().Gui.CursorStyle) {
+	case "", "default":
+		// leave terminal default
+	case "blinkingblock":
+		gui.g.SetCursorStyle(tcell.CursorStyleBlinkingBlock)
+	case "steadyblock":
+		gui.g.SetCursorStyle(tcell.CursorStyleSteadyBlock)
+	case "blinkingunderline":
+		gui.g.SetCursorStyle(tcell.CursorStyleBlinkingUnderline)
+	case "steadyunderline":
+		gui.g.SetCursorStyle(tcell.CursorStyleSteadyUnderline)
+	case "blinkingbar":
+		gui.g.SetCursorStyle(tcell.CursorStyleBlinkingBar)
+	case "steadybar":
+		gui.g.SetCursorStyle(tcell.CursorStyleSteadyBar)
+	}
 	defer gui.g.Close()
 
 	g.ErrorHandler = gui.PopupHandler.ErrorHandler
