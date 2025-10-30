@@ -69,7 +69,7 @@ func TestEdgeHighlightKeepsFrameRunesIfNoneGiven(t *testing.T) {
 	assert.Equal(t, tcell.ColorGreen, style.GetForeground())
 }
 
-func TestEdgeHighlightOnTopEdgeAppliesToTitlePrefixSeparator(t *testing.T) {
+func TestEdgeHighlightOnTopEdgeWithTitlePrefix(t *testing.T) {
 	g := newTestGui(t)
 	v := setFramedView(t, g, "view", 0, 20)
 	v.TitlePrefix = "[0]"
@@ -78,7 +78,7 @@ func TestEdgeHighlightOnTopEdgeAppliesToTitlePrefixSeparator(t *testing.T) {
 
 	assert.NoError(t, g.flush())
 
-	assert.Equal(t, "┍━[0]━Patch━━━━━━━━━┑", screenRow(0, 0, 20))
-	_, style, _ := Screen.Get(5, 0)
+	assert.Equal(t, "┍━ [0] Patch ━━━━━━━┑", screenRow(0, 0, 20))
+	_, style, _ := Screen.Get(13, 0)
 	assert.Equal(t, tcell.ColorGreen, style.GetForeground())
 }
