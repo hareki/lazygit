@@ -73,19 +73,3 @@ func (g *Gui) drawEdgeHighlight(v *View, bgColor Attribute) {
 		set(v.x1, y, orDefault(h.EndCorner, endCorner))
 	}
 }
-
-// titlePrefixSeparator returns the rune between a view's title prefix and its
-// title, and the color to draw it in.
-func (v *View) titlePrefixSeparator(fgColor Attribute) (rune, Attribute) {
-	separator := '─'
-	if len(v.FrameRunes) > 0 {
-		separator = v.FrameRunes[0]
-	}
-	if h := v.EdgeHighlight; h != nil && h.Edge == EdgeTop {
-		if h.Rune != 0 {
-			separator = h.Rune
-		}
-		return separator, h.Color
-	}
-	return separator, fgColor
-}
