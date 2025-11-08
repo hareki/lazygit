@@ -98,8 +98,8 @@ type GuiConfig struct {
 	// If true, switch to a different worktree without confirmation when checking out a branch that is checked out in that worktree
 	SkipSwitchWorktreeOnCheckoutWarning bool `yaml:"skipSwitchWorktreeOnCheckoutWarning"`
 	// Deprecated: drag the boundary between the side panels and the main view with the mouse instead.
-	// Until you do that, this is the fraction of the screen width (or of its height in portrait mode) that the side panels take up.
-	SidePanelWidth float64 `yaml:"sidePanelWidth" jsonschema:"deprecated,maximum=1,minimum=0"`
+	// Until you do that, this is the fraction of the screen width (or of its height in portrait mode) that the side panels take up. Values greater than 1 are treated as a literal size, measured in columns (or rows in portrait mode).
+	SidePanelWidth float64 `yaml:"sidePanelWidth" jsonschema:"deprecated,minimum=0"`
 	// If true, increase the height of the focused side window; creating an accordion effect.
 	ExpandFocusedSidePanel bool `yaml:"expandFocusedSidePanel"`
 	// The weight of the expanded side panel, relative to the other panels. 2 means twice as tall as the other panels. Only relevant if `expandFocusedSidePanel` is true.
