@@ -356,9 +356,11 @@ func getMidSectionWeights(args WindowArrangementArgs) (int, int) {
 
 	switch layout {
 	case config.SidePanelLayoutSplitMainPanel:
-		mainSectionWeight = sideSectionWeight * 5 // need to shrink side panel to make way for main panels if side-by-side
+		// mainSectionWeight = sideSectionWeight * 5 // need to shrink side panel to make way for main panels if side-by-side
 	case config.SidePanelLayoutHalfScreen:
-		mainSectionWeight = sideSectionWeight
+		if args.UserConfig.Gui.EnlargedSideViewLocation != "left" {
+			mainSectionWeight = sideSectionWeight
+		}
 	case config.SidePanelLayoutHalfScreenTop:
 		mainSectionWeight = sideSectionWeight * 2
 	case config.SidePanelLayoutNormal, config.SidePanelLayoutNormalPortrait:
