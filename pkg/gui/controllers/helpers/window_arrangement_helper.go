@@ -195,7 +195,7 @@ func GetWindowDimensions(args WindowArrangementArgs) map[string]boxlayout.Dimens
 			{
 				Direction: sidePanelsDirection,
 				Weight:    1,
-				Children:  []*boxlayout.Box{sideSectionBox, mainSectionBox},
+				Children:  []*boxlayout.Box{mainSectionBox, sideSectionBox},
 			},
 			{
 				Direction: boxlayout.COLUMN,
