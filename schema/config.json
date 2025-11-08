@@ -605,9 +605,8 @@
         },
         "sidePanelWidth": {
           "type": "number",
-          "maximum": 1,
           "minimum": 0,
-          "description": "Deprecated: drag the boundary between the side panels and the main view with the mouse instead.\nUntil you do that, this is the fraction of the screen width (or of its height in portrait mode) that the side panels take up.",
+          "description": "Deprecated: drag the boundary between the side panels and the main view with the mouse instead.\nUntil you do that, this is the fraction of the screen width (or of its height in portrait mode) that the side panels take up. Values greater than 1 are treated as a literal size, measured in columns (or rows in portrait mode).",
           "default": 0.3333
         },
         "expandFocusedSidePanel": {
