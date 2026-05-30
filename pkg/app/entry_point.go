@@ -42,6 +42,7 @@ type cliArgs struct {
 	RepoPath           string
 	FilterPath         string
 	LineRange          string
+	FilePath           string
 	GitArg             string
 	UseConfigDir       string
 	WorkTree           string
@@ -285,7 +286,7 @@ func Start(buildInfo *BuildInfo, integrationTest integrationTypes.IntegrationTes
 	parsedGitArg := parseGitArg(cliArgs.GitArg)
 
 	Run(appConfig, common, appTypes.NewStartArgs(
-		filterPath, filterLines, parsedGitArg, cliArgs.ScreenMode, blamePath, blameLine, listenPath,
+		filterPath, filterLines, cliArgs.FilePath, parsedGitArg, cliArgs.ScreenMode, blamePath, blameLine, listenPath,
 		focusStateFile, integrationTest))
 }
 
@@ -430,6 +431,9 @@ func parseCliArgsAndEnvVars() *cliArgs {
 	server := ""
 	flaggy.String(&server, "", "server", "Don't start the UI, but send a request to the lazygit that runs with --listen at the Unix domain socket at this path. Currently supported for --blame and --filter (with --line-range, if given).")
 
+	filePath := ""
+	flaggy.String(&filePath, "", "file", "Path to a file to select in the Files panel on startup (absolute or relative to the current directory). Ignored if the file is not in the Files panel.")
+
 	gitArg := ""
 	flaggy.AddPositionalValue(&gitArg, "git-arg", 1, false, "Panel to focus upon opening lazygit. Accepted values (based on git terminology): status, branch, log, stash. Ignored if --filter arg is passed.")
 
@@ -482,6 +486,7 @@ func parseCliArgsAndEnvVars() *cliArgs {
 		RepoPath:           repoPath,
 		FilterPath:         filterPath,
 		LineRange:          lineRange,
+		FilePath:           filePath,
 		GitArg:             gitArg,
 		PrintVersionInfo:   printVersionInfo,
 		Debug:              debug,

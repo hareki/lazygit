@@ -17,6 +17,8 @@ type StartArgs struct {
 	// commits are filtered by, as lines of the file in the working tree, or
 	// nil if they are filtered by the whole file
 	FilterLines *models.LineRange
+	// FilePath is a file to select in the Files panel on startup, if it's present there.
+	FilePath string
 	// ScreenMode determines the initial Screen Mode (normal, half or full) to use
 	ScreenMode string
 	// BlamePath and BlameLine name a line of a file whose origin to show: the
@@ -44,12 +46,14 @@ const (
 )
 
 func NewStartArgs(
-	filterPath string, filterLines *models.LineRange, gitArg GitArg, screenMode string, blamePath string,
-	blameLine int, listenPath string, focusStateFile string, test integrationTypes.IntegrationTest,
+	filterPath string, filterLines *models.LineRange, filePath string, gitArg GitArg, screenMode string,
+	blamePath string, blameLine int, listenPath string, focusStateFile string,
+	test integrationTypes.IntegrationTest,
 ) StartArgs {
 	return StartArgs{
 		FilterPath:      filterPath,
 		FilterLines:     filterLines,
+		FilePath:        filePath,
 		GitArg:          gitArg,
 		ScreenMode:      screenMode,
 		BlamePath:       blamePath,
