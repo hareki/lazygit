@@ -494,6 +494,8 @@ func (gui *Gui) onNewRepo(startArgs appTypes.StartArgs, contextKey types.Context
 
 	gui.render()
 
+	gui.reportResumeCommand()
+
 	return nil
 }
 
