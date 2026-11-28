@@ -29,6 +29,7 @@ import (
 	integrationTypes "github.com/jesseduffield/lazygit/pkg/integration/types"
 	"github.com/jesseduffield/lazygit/pkg/ipc"
 	"github.com/jesseduffield/lazygit/pkg/logs/tail"
+	"github.com/jesseduffield/lazygit/pkg/resume"
 	"github.com/jesseduffield/lazygit/pkg/updates"
 	"github.com/jesseduffield/lazygit/pkg/utils"
 	"github.com/samber/lo"
@@ -71,6 +72,8 @@ type BuildInfo struct {
 
 func Start(buildInfo *BuildInfo, integrationTest integrationTypes.IntegrationTest) {
 	defer waitForKeyOnPanic()
+
+	resume.Init()
 
 	cliArgs := parseCliArgsAndEnvVars()
 
