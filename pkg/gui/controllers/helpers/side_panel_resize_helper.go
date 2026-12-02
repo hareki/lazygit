@@ -48,7 +48,8 @@ type SidePanelResizeHelper struct {
 type sidePanelBoundary struct {
 	arrangement SidePanelArrangement
 	// The last column (or row) of the side panels. The boundary consists of
-	// this one and the next one.
+	// this one and the next one. Like all coordinates across the boundary, it is
+	// counted from the edge of the screen that the side panels are at.
 	pos int
 	// The first and the last row (or column) of the boundary
 	start, end int
@@ -74,9 +75,11 @@ func NewSidePanelResizeHelper(
 // boundary and one along it.
 func (self *sidePanelBoundary) coordinates(x, y int) (across int, along int) {
 	if self.arrangement.SidePanelsAbove {
-		return y, x
+		across, _ = self.arrangement.fromSidePanelsEdge(y, y)
+		return across, x
 	}
-	return x, y
+	across, _ = self.arrangement.fromSidePanelsEdge(x, x)
+	return across, y
 }
 
 func (self *sidePanelBoundary) contains(x, y int) bool {
@@ -299,9 +302,11 @@ func (self *SidePanelResizeHelper) findBoundary(
 	// The coordinates of a window across the boundary, and along it
 	extent := func(d boxlayout.Dimensions) (across0, across1, along0, along1 int) {
 		if arrangement.SidePanelsAbove {
-			return d.Y0, d.Y1, d.X0, d.X1
+			across0, across1 = arrangement.fromSidePanelsEdge(d.Y0, d.Y1)
+			return across0, across1, d.X0, d.X1
 		}
-		return d.X0, d.X1, d.Y0, d.Y1
+		across0, across1 = arrangement.fromSidePanelsEdge(d.X0, d.X1)
+		return across0, across1, d.Y0, d.Y1
 	}
 
 	boundary := &sidePanelBoundary{arrangement: arrangement, pos: -1, start: -1, end: -1}
@@ -370,12 +375,15 @@ func (self *SidePanelResizeHelper) updatePointerShape() {
 func (self *SidePanelResizeHelper) edgeHighlight(isSideView bool) *gocui.EdgeHighlight {
 	highlight := &gocui.EdgeHighlight{Color: theme.ActiveBorderColor}
 	above := self.boundary.arrangement.SidePanelsAbove
+	// Whether the view is in the section that comes first, so that the boundary
+	// is at its right or bottom edge
+	isFirst := isSideView != self.boundary.arrangement.SidePanelsLast
 	switch {
-	case !above && isSideView:
+	case !above && isFirst:
 		highlight.Edge = gocui.EdgeRight
 	case !above:
 		highlight.Edge = gocui.EdgeLeft
-	case isSideView:
+	case isFirst:
 		highlight.Edge = gocui.EdgeBottom
 	default:
 		highlight.Edge = gocui.EdgeTop

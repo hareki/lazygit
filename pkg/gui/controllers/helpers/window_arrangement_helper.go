@@ -93,9 +93,12 @@ func (self *WindowArrangementHelper) GetWindowDimensions(informationStr string, 
 // the screen.
 type SidePanelArrangement struct {
 	Layout config.SidePanelLayout
-	// True if the side panels are above the main view, false if they are left
-	// of it
+	// True if the side panels are above or below the main view, false if they
+	// are left or right of it
 	SidePanelsAbove bool
+	// True if the side panels come after the main view, i.e. right of it or
+	// below it
+	SidePanelsLast bool
 	// The size of the screen that config.SidePanelSize refers to
 	ScreenSize int
 }
@@ -111,6 +114,7 @@ func (self *WindowArrangementHelper) GetSidePanelArrangement(informationStr stri
 	return SidePanelArrangement{
 		Layout:          layout,
 		SidePanelsAbove: shouldUsePortraitMode(args),
+		SidePanelsLast:  sidePanelsLast,
 		ScreenSize:      sidePanelScreenSize(args),
 	}, true
 }
@@ -195,7 +199,7 @@ func GetWindowDimensions(args WindowArrangementArgs) map[string]boxlayout.Dimens
 			{
 				Direction: sidePanelsDirection,
 				Weight:    1,
-				Children:  []*boxlayout.Box{mainSectionBox, sideSectionBox},
+				Children:  midSectionChildren(sideSectionBox, mainSectionBox),
 			},
 			{
 				Direction: boxlayout.COLUMN,
