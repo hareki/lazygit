@@ -20,16 +20,16 @@ var ResizeSidePanelsByDragging = NewIntegrationTest(NewIntegrationTestArgs{
 		t.Views().Files().
 			IsFocused().
 			HasWidth(40).
-			// The right edge of the files panel is part of the boundary
-			Hover(38, 1)
+			// The left edge of the files panel is part of the boundary
+			Hover(-1, 1)
 
 		t.Views().Options().
 			Content(Equals("Drag to resize | Double-click to reset"))
 
-		// The left edge of the main view is part of the boundary, too
+		// The right edge of the main view is part of the boundary, too
 		t.Views().Main().
-			ClickAndHold(-1, 3).
-			MouseMove(-21, 3).
+			ClickAndHold(78, 3).
+			MouseMove(98, 3).
 			MouseRelease()
 
 		t.Views().Files().
@@ -46,14 +46,14 @@ var ResizeSidePanelsByDragging = NewIntegrationTest(NewIntegrationTestArgs{
 
 		// A click on the boundary doesn't focus the main view
 		t.Views().Main().
-			Click(-1, 3)
+			Click(98, 3)
 
 		t.Views().Files().
 			IsFocused().
 			HasWidth(20)
 
 		t.Views().Main().
-			DoubleClick(-1, 3)
+			DoubleClick(98, 3)
 
 		t.Views().Files().
 			HasWidth(40)

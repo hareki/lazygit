@@ -26,14 +26,14 @@ var ResizeSidePanelsRendersMainViewAgain = NewIntegrationTest(NewIntegrationTest
 		t.Views().Main().
 			HasWidth(80).
 			ContainsLines(Equals(" file | 100 "+strings.Repeat("+", 65))).
-			ClickAndHold(-1, 3).
-			MouseMove(-21, 3).
+			ClickAndHold(78, 3).
+			MouseMove(98, 3).
 			MouseRelease()
 
 		t.Views().Main().
 			HasWidth(100).
 			ContainsLines(Equals(" file | 100 "+strings.Repeat("+", 85))).
-			DoubleClick(-1, 3)
+			DoubleClick(98, 3)
 
 		t.Views().Main().
 			HasWidth(80).
