@@ -147,6 +147,10 @@ func Start(buildInfo *BuildInfo, integrationTest integrationTypes.IntegrationTes
 		}
 	}
 
+	// Like the path of --blame, the path is relative to the directory that
+	// lazygit was started in
+	cliArgs.FilePath = absFilterPath(cliArgs.FilePath)
+
 	focusStateFile, err := takeFocusStateFilePath()
 	if err != nil {
 		fatal(err)

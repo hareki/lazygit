@@ -438,6 +438,7 @@ var tests = []*components.IntegrationTest{
 	file.SectionsStageAndUnstage,
 	file.SectionsStatusFilter,
 	file.SelectViaCliArg,
+	file.SelectViaCliArgInSubdir,
 	file.StageAllWithoutChangedFiles,
 	file.StageChildrenRangeSelect,
 	file.StageDeletedRangeSelect,

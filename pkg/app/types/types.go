@@ -17,7 +17,8 @@ type StartArgs struct {
 	// commits are filtered by, as lines of the file in the working tree, or
 	// nil if they are filtered by the whole file
 	FilterLines *models.LineRange
-	// FilePath is a file to select in the Files panel on startup, if it's present there.
+	// FilePath is the absolute path of a file to select in the Files panel on
+	// startup, if it's present there.
 	FilePath string
 	// ScreenMode determines the initial Screen Mode (normal, half or full) to use
 	ScreenMode string
