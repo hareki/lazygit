@@ -354,6 +354,7 @@ var tests = []*components.IntegrationTest{
 	file.RenamedFiles,
 	file.RenamedFilesNoRootItem,
 	file.SelectViaCliArg,
+	file.SelectViaCliArgInSubdir,
 	file.StageAllWithoutChangedFiles,
 	file.StageChildrenRangeSelect,
 	file.StageDeletedRangeSelect,
