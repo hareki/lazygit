@@ -8,10 +8,10 @@ import "path/filepath"
 // background files refresh doesn't keep snapping the cursor back. Returns true
 // if a file was actually selected, so the caller can scroll it into view.
 //
-// The flag value may be absolute or relative to the current working directory;
-// we normalize it to a repo-root-relative, forward-slash path (the form
-// models.File.Path uses) before matching. If the path is invalid or the file
-// isn't in the panel, this is a no-op.
+// The path is absolute (Start resolves the flag value before lazygit changes
+// directory); we normalize it to a repo-root-relative, forward-slash path (the
+// form models.File.Path uses) before matching. If the path is invalid or the
+// file isn't in the panel, this is a no-op.
 func (self *RefreshHelper) selectStartupFileIfNeeded() bool {
 	repoState := self.c.State().GetRepoState()
 	startupFile := repoState.GetStartupFile()
@@ -20,12 +20,7 @@ func (self *RefreshHelper) selectStartupFileIfNeeded() bool {
 	}
 	repoState.SetStartupFile("")
 
-	absPath, err := filepath.Abs(startupFile)
-	if err != nil {
-		return false
-	}
-
-	relPath, err := filepath.Rel(self.c.Git().RepoPaths.RepoPath(), absPath)
+	relPath, err := filepath.Rel(self.c.Git().RepoPaths.RepoPath(), startupFile)
 	if err != nil {
 		return false
 	}
