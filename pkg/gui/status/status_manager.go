@@ -124,7 +124,9 @@ func (self *StatusManager) GetStatusString(userConfig *config.UserConfig) (strin
 		topStatus = self.statuses[0]
 	}
 	if topStatus.statusType == "waiting" {
-		return topStatus.message + " " + presentation.Loader(time.Now(), userConfig.Gui.Spinner), topStatus.color
+		// A blank cell after the spinner, so that two of them part it from the
+		// options: a terminal may draw a spinner frame over the first one
+		return topStatus.message + " " + presentation.Loader(time.Now(), userConfig.Gui.Spinner) + " ", topStatus.color
 	}
 	return topStatus.message, topStatus.color
 }
