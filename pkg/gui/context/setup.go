@@ -96,6 +96,7 @@ func NewContextTree(c *ContextCommon) *ContextTree {
 		),
 		Options:       NewDisplayContext(OPTIONS_CONTEXT_KEY, c.Views().Options, "options"),
 		AppStatus:     NewDisplayContext(APP_STATUS_CONTEXT_KEY, c.Views().AppStatus, "appStatus"),
+		NvimIndicator: NewDisplayContext(NVIM_INDICATOR_CONTEXT_KEY, c.Views().NvimIndicator, "nvimIndicator"),
 		SearchPrefix:  NewDisplayContext(SEARCH_PREFIX_CONTEXT_KEY, c.Views().SearchPrefix, "searchPrefix"),
 		Information:   NewDisplayContext(INFORMATION_CONTEXT_KEY, c.Views().Information, "information"),
 		Limit:         NewDisplayContext(LIMIT_CONTEXT_KEY, c.Views().Limit, "limit"),
