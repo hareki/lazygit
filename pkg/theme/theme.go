@@ -31,6 +31,9 @@ var (
 
 	OptionsColor gocui.Attribute
 
+	// WaitingStatusColor is the color of the status shown while lazygit waits for a command to finish
+	WaitingStatusColor gocui.Attribute
+
 	// SelectedLineBgColor is the background color for the selected line
 	SelectedLineBgColor = style.New()
 	// InactiveViewSelectedLineBgColor is the background color for the selected line if the view doesn't have the focus
@@ -73,6 +76,7 @@ func UpdateTheme(themeConfig config.ThemeConfig) {
 	GocuiSelectedLineFgColor = GetGocuiStyle(themeConfig.SelectedLineFgColor)
 	updateSelectionBarColors(themeConfig)
 	OptionsColor = GetGocuiStyle(themeConfig.OptionsTextColor)
+	WaitingStatusColor = GetGocuiStyle(themeConfig.WaitingStatusColor)
 	OptionsFgColor = GetTextStyle(themeConfig.OptionsTextColor, false)
 
 	DefaultTextColor = GetTextStyle(themeConfig.DefaultFgColor, false)
