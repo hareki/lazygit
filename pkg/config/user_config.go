@@ -252,6 +252,8 @@ type ThemeConfig struct {
 	SearchingActiveBorderColor []string `yaml:"searchingActiveBorderColor" jsonschema:"minItems=1,uniqueItems=true"`
 	// Color of keybindings help text in the bottom line
 	OptionsTextColor []string `yaml:"optionsTextColor" jsonschema:"minItems=1,uniqueItems=true"`
+	// Color of the status at the left of the bottom line while lazygit waits for a command to finish, such as 'Fetching', and of its spinner
+	WaitingStatusColor []string `yaml:"waitingStatusColor" jsonschema:"minItems=1,uniqueItems=true"`
 	// Color and attributes of the text of the selected line. The attributes are added to those of the text, and a color replaces the colors of the text.
 	// Set it to 'default' to leave the text as it is, e.g. if you don't want the selected line in bold.
 	SelectedLineFgColor []string `yaml:"selectedLineFgColor" jsonschema:"minItems=1,uniqueItems=true"`
@@ -937,6 +939,7 @@ func GetDefaultConfigForPlatform(platform string) *UserConfig {
 				SearchingActiveBorderColor: []string{"cyan", "bold"},
 				InactiveBorderColor:        []string{"default"},
 				OptionsTextColor:           []string{"blue"},
+				WaitingStatusColor:         []string{"cyan"},
 				SelectedLineFgColor:        []string{"bold"},
 				CherryPickedCommitBgColor:  []string{"cyan"},
 				CherryPickedCommitFgColor:  []string{"blue"},

@@ -7,6 +7,7 @@ import (
 	"github.com/jesseduffield/lazygit/pkg/gocui"
 	"github.com/jesseduffield/lazygit/pkg/gui/presentation"
 	"github.com/jesseduffield/lazygit/pkg/gui/types"
+	"github.com/jesseduffield/lazygit/pkg/theme"
 	"github.com/jesseduffield/lazygit/pkg/utils"
 	"github.com/samber/lo"
 	"github.com/sasha-s/go-deadlock"
@@ -176,6 +177,9 @@ func (self *StatusManager) addStatus(message string, statusType string, kind typ
 	id := self.nextId
 
 	color := gocui.ColorCyan
+	if statusType == "waiting" {
+		color = theme.WaitingStatusColor
+	}
 	if kind == types.ToastKindError {
 		color = gocui.ColorRed
 	}

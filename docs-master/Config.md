@@ -187,6 +187,11 @@ gui:
     optionsTextColor:
       - blue
 
+    # Color of the status at the left of the bottom line while lazygit waits for a
+    # command to finish, such as 'Fetching', and of its spinner
+    waitingStatusColor:
+      - cyan
+
     # Color and attributes of the text of the selected line. The attributes are
     # added to those of the text, and a color replaces the colors of the text.
     # Set it to 'default' to leave the text as it is, e.g. if you don't want the
