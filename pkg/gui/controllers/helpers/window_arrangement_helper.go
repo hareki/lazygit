@@ -208,7 +208,7 @@ func GetWindowDimensions(args WindowArrangementArgs) map[string]boxlayout.Dimens
 			{
 				Direction: boxlayout.COLUMN,
 				Size:      infoSectionSize(args),
-				Children:  withNvimIndicator(args, infoSectionChildren(args)),
+				Children:  withMargins(withNvimIndicator(args, infoSectionChildren(args))),
 			},
 		},
 	}
