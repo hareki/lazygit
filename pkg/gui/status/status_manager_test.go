@@ -110,3 +110,15 @@ func TestWaitingStatusTakesItsThemeColor(t *testing.T) {
 		return nil
 	})
 }
+
+func TestWaitingStatusEndsInABlankCellAfterItsSpinner(t *testing.T) {
+	userConfig := config.GetDefaultConfig()
+	userConfig.Gui.Spinner.Frames = []string{"x"}
+
+	statusManager := NewStatusManager()
+	_ = statusManager.WithWaitingStatus("Fetching", func() {}, func(*WaitingStatusHandle) error {
+		message, _ := statusManager.GetStatusString(userConfig)
+		assert.Equal(t, "Fetching x ", message)
+		return nil
+	})
+}
