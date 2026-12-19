@@ -69,6 +69,9 @@ type WindowArrangementArgs struct {
 	// The content shown on the bottom right of the screen (e.g. the version
 	// number or a message about the current mode e.g. rebase mode)
 	InformationStr string
+	// The content shown leftmost on the bottom line while lazygit runs in a
+	// terminal of nvim, ahead of the app status (see NvimIndicator)
+	NvimIndicator string
 	// Whether to show the extras window which contains the command log context
 	ShowExtrasWindow bool
 	// Whether we are in a demo (which is used for generating demo gifs for the
@@ -144,6 +147,7 @@ func (self *WindowArrangementHelper) windowArrangementArgs(informationStr string
 		ScreenMode:       repoState.GetScreenMode(),
 		AppStatus:        appStatus,
 		InformationStr:   informationStr,
+		NvimIndicator:    NvimIndicator(),
 		ShowExtrasWindow: self.c.State().GetShowExtrasWindow(),
 		InDemo:           self.c.InDemo(),
 		IsAnyModeActive:  self.modeHelper.IsAnyModeActive(),
@@ -204,7 +208,7 @@ func GetWindowDimensions(args WindowArrangementArgs) map[string]boxlayout.Dimens
 			{
 				Direction: boxlayout.COLUMN,
 				Size:      infoSectionSize(args),
-				Children:  infoSectionChildren(args),
+				Children:  withNvimIndicator(args, infoSectionChildren(args)),
 			},
 		},
 	}
@@ -382,6 +386,17 @@ func infoSectionSize(args WindowArrangementArgs) int {
 		return 1
 	}
 	return 0
+}
+
+// Puts the nvim indicator ahead of whatever the bottom line shows, the app
+// status and the search prompt included
+func withNvimIndicator(args WindowArrangementArgs, children []*boxlayout.Box) []*boxlayout.Box {
+	if args.NvimIndicator == "" || len(children) == 0 {
+		return children
+	}
+
+	indicator := &boxlayout.Box{Window: "nvimIndicator", Size: utils.StringWidth(args.NvimIndicator)}
+	return append([]*boxlayout.Box{indicator}, children...)
 }
 
 func infoSectionChildren(args WindowArrangementArgs) []*boxlayout.Box {

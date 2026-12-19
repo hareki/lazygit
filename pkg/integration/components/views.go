@@ -66,6 +66,10 @@ func (self *Views) AppStatus() *ViewDriver {
 	return self.regularView("appStatus")
 }
 
+func (self *Views) NvimIndicator() *ViewDriver {
+	return self.regularView("nvimIndicator")
+}
+
 func (self *Views) Branches() *ViewDriver {
 	return self.regularView("localBranches")
 }

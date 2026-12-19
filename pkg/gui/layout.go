@@ -3,8 +3,11 @@ package gui
 import (
 	"errors"
 
+	"github.com/gookit/color"
 	"github.com/jesseduffield/lazygit/pkg/config"
 	"github.com/jesseduffield/lazygit/pkg/gocui"
+	"github.com/jesseduffield/lazygit/pkg/gui/controllers/helpers"
+	"github.com/jesseduffield/lazygit/pkg/gui/presentation/icons"
 	"github.com/jesseduffield/lazygit/pkg/gui/types"
 	"github.com/jesseduffield/lazygit/pkg/utils"
 	"github.com/samber/lo"
@@ -184,6 +187,11 @@ func (gui *Gui) layout(g *gocui.Gui) error {
 	if gui.PrevLayout.Information != informationStr {
 		gui.c.SetViewContent(gui.Views.Information, informationStr)
 		gui.PrevLayout.Information = informationStr
+	}
+
+	if nvimIndicator := helpers.NvimIndicator(); gui.PrevLayout.NvimIndicator != nvimIndicator {
+		gui.c.SetViewContent(gui.Views.NvimIndicator, color.HEX(icons.NVIM_ICON.Color, false).Sprint(nvimIndicator))
+		gui.PrevLayout.NvimIndicator = nvimIndicator
 	}
 
 	if !gui.ViewsSetup {

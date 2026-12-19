@@ -11,6 +11,9 @@ type IconProperties struct {
 	Color string
 }
 
+// Opens the options bar while lazygit runs in a terminal of nvim
+var NVIM_ICON = IconProperties{Icon: "\uf36f", Color: ctpSky} // 
+
 var isIconEnabled = false
 
 func IsIconEnabled() bool {
@@ -28,6 +31,7 @@ func SetNerdFontsVersion(version string) {
 		if version == "2" {
 			patchGitIconsForNerdFontsV2()
 			patchFileIconsForNerdFontsV2()
+			NVIM_ICON.Icon = "\ue7c5" // 
 		}
 
 		isIconEnabled = true

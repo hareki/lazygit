@@ -29,6 +29,7 @@ const (
 	// these shouldn't really be needed for anything but I'm giving them unique keys nonetheless
 	OPTIONS_CONTEXT_KEY        types.ContextKey = "options"
 	APP_STATUS_CONTEXT_KEY     types.ContextKey = "appStatus"
+	NVIM_INDICATOR_CONTEXT_KEY types.ContextKey = "nvimIndicator"
 	SEARCH_PREFIX_CONTEXT_KEY  types.ContextKey = "searchPrefix"
 	INFORMATION_CONTEXT_KEY    types.ContextKey = "information"
 	LIMIT_CONTEXT_KEY          types.ContextKey = "limit"
@@ -105,6 +106,7 @@ type ContextTree struct {
 
 	// display contexts
 	AppStatus     types.Context
+	NvimIndicator types.Context
 	Options       types.Context
 	SearchPrefix  types.Context
 	Search        types.Context
@@ -146,6 +148,7 @@ func (self *ContextTree) Flatten() []types.Context {
 		self.Suggestions,
 		self.CommandLog,
 		self.AppStatus,
+		self.NvimIndicator,
 		self.Options,
 		self.SearchPrefix,
 		self.Search,
