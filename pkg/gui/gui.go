@@ -261,7 +261,8 @@ func (self *StateAccessor) ClearItemOperation(item types.HasUrn) {
 // we keep track of some stuff from one render to the next to see if certain
 // things have changed
 type PrevLayout struct {
-	Information string
+	Information   string
+	NvimIndicator string
 }
 
 type GuiRepoState struct {

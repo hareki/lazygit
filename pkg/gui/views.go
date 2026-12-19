@@ -50,6 +50,7 @@ func (gui *Gui) orderedViewNameMappings() []viewNameMapping {
 		// bottom line
 		{viewPtr: &gui.Views.Options, name: "options"},
 		{viewPtr: &gui.Views.AppStatus, name: "appStatus"},
+		{viewPtr: &gui.Views.NvimIndicator, name: "nvimIndicator"},
 		{viewPtr: &gui.Views.Information, name: "information"},
 		{viewPtr: &gui.Views.Search, name: "search"},
 		// this view shows either the "Search:" prompt when searching, or the "Filter:" prompt when filtering
@@ -120,6 +121,8 @@ func (gui *Gui) createAllViews() error {
 	gui.Views.AppStatus.FgColor = gocui.ColorCyan
 	gui.Views.AppStatus.Visible = false
 	gui.Views.AppStatus.Frame = false
+
+	gui.Views.NvimIndicator.Frame = false
 
 	gui.Views.CommitMessage.Visible = false
 	gui.Views.CommitMessage.Editable = true

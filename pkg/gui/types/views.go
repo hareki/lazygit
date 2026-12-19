@@ -31,6 +31,7 @@ type Views struct {
 	SubCommits           *gocui.View
 	Information          *gocui.View
 	AppStatus            *gocui.View
+	NvimIndicator        *gocui.View
 	Search               *gocui.View
 	SearchPrefix         *gocui.View
 	StatusSpacer1        *gocui.View

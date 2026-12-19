@@ -860,6 +860,8 @@ var tests = []*components.IntegrationTest{
 	ui.MenuScrollPositionIsReset,
 	ui.ModeSpecificKeybindingSuggestions,
 	ui.MoveCommitScrollsSelectionIntoView,
+	ui.NoNvimIconOutsideNvim,
+	ui.NvimIconInNvimTerminal,
 	ui.OpenLinkFailure,
 	ui.PageUpAndDown,
 	ui.PromoteTabToSidePanel,
