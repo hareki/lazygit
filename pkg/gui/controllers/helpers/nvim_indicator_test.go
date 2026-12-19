@@ -59,8 +59,8 @@ func TestNvimIndicatorOpensTheBottomLine(t *testing.T) {
 			dimensions := GetWindowDimensions(args)
 
 			indicator := dimensions["nvimIndicator"]
-			assert.Equal(t, [3]int{0, 2, 5}, [3]int{indicator.X0, indicator.X1, indicator.Y0})
-			assert.Equal(t, 3, dimensions[s.nextWindow].X0)
+			assert.Equal(t, [3]int{1, 3, 5}, [3]int{indicator.X0, indicator.X1, indicator.Y0})
+			assert.Equal(t, 4, dimensions[s.nextWindow].X0)
 		})
 	}
 }
@@ -72,5 +72,5 @@ func TestNoNvimIndicatorOutsideNvim(t *testing.T) {
 	dimensions := GetWindowDimensions(args)
 
 	assert.NotContains(t, dimensions, "nvimIndicator")
-	assert.Equal(t, 0, dimensions["appStatus"].X0)
+	assert.Equal(t, 1, dimensions["appStatus"].X0)
 }
