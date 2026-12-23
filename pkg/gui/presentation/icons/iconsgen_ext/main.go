@@ -308,7 +308,7 @@ func runOracle(all []*finalEntry) map[int]result {
 	must(err)
 	miniPath := envOr("MINI_ICONS_PATH", filepath.Join(home, ".local/share/nvim/lazy/mini.icons"))
 	iconsLua := envOr("ICONS_LUA_PATH", filepath.Join(home,
-		"Repositories/personal/dotfiles/nvim/.config/nvim/lua/config/icons.lua"))
+		"Repositories/personal/dotfiles/packages/nvim/.config/nvim/lua/config/icons.lua"))
 	assertExists(miniPath, "mini.icons plugin (set MINI_ICONS_PATH)")
 	assertExists(iconsLua, "personal icons.lua (set ICONS_LUA_PATH)")
 
