@@ -67,7 +67,7 @@ var nameIconMap = map[string]IconProperties{
 	".eslintrc":                  {Icon: "\U000f0626", Color: ctpYellow},   // 󰘦
 	".eslintrc.js":               {Icon: "\U000f0c7a", Color: ctpYellow},   // 󰱺
 	".git":                       {Icon: "\U000f02a2", Color: ctpPeach},    // 󰊢
-	".git-blame-ignore-revs":     {Icon: "\U000f02a2", Color: ctpPeach},    // 󰊢
+	".git-blame-ignore-revs":     {Icon: "\U000f0214", Color: ctpText},     // 󰈔
 	".gitattributes":             {Icon: "\U000f02a2", Color: ctpYellow},   // 󰊢
 	".gitconfig":                 {Icon: "\U000f0493", Color: ctpPeach},    // 󰒓
 	".github":                    {Icon: "\uf408", Color: ctpSubtext0},     // 
@@ -275,7 +275,7 @@ var extIconMap = map[string]IconProperties{
 	".app":            {Icon: "\ueae8", Color: ctpRed},          // 
 	".apple":          {Icon: "\ue635", Color: ctpSubtext0},     // 
 	".applescript":    {Icon: "\U000f0035", Color: ctpYellow},   // 󰀵
-	".asc":            {Icon: "\U000f0306", Color: ctpSapphire}, // 󰌆
+	".asc":            {Icon: "\U000f0214", Color: ctpText},     // 󰈔
 	".asm":            {Icon: "\ue637", Color: ctpMauve},        // 
 	".ass":            {Icon: "\U000f0a16", Color: ctpPeach},    // 󰨖
 	".astro":          {Icon: "\ue6b3", Color: ctpPeach},        // 
@@ -290,7 +290,7 @@ var extIconMap = map[string]IconProperties{
 	".bash_profile":   {Icon: "\ue795", Color: ctpGreen},        // 
 	".bashrc":         {Icon: "\ue795", Color: ctpGreen},        // 
 	".bat":            {Icon: "\U000f0bc2", Color: ctpGreen},    // 󰯂
-	".bats":           {Icon: "\ue691", Color: ctpText},         // 
+	".bats":           {Icon: "\U000f0214", Color: ctpText},     // 󰈔
 	".bazel":          {Icon: "\ue63a", Color: ctpGreen},        // 
 	".bib":            {Icon: "\U000f125f", Color: ctpYellow},   // 󱉟
 	".bicep":          {Icon: "\ue63b", Color: ctpTeal},         // 
@@ -462,7 +462,7 @@ var extIconMap = map[string]IconProperties{
 	".ical":           {Icon: "\uf073", Color: ctpSapphire},     // 
 	".icalendar":      {Icon: "\uf073", Color: ctpSapphire},     // 
 	".ico":            {Icon: "\uf03e", Color: ctpGreen},        // 
-	".ics":            {Icon: "\U000f01ee", Color: ctpSapphire}, // 󰇮
+	".ics":            {Icon: "\U000f0214", Color: ctpText},     // 󰈔
 	".ifb":            {Icon: "\uf073", Color: ctpSapphire},     // 
 	".ifc":            {Icon: "\U000f0eeb", Color: ctpGreen},    // 󰻫
 	".ige":            {Icon: "\U000f0eeb", Color: ctpGreen},    // 󰻫
@@ -694,7 +694,7 @@ var extIconMap = map[string]IconProperties{
 	".ssa":            {Icon: "\U000f0a16", Color: ctpPeach},    // 󰨖
 	".ste":            {Icon: "\U000f0eeb", Color: ctpGreen},    // 󰻫
 	".step":           {Icon: "\U000f0eeb", Color: ctpGreen},    // 󰻫
-	".stl":            {Icon: "\uea8c", Color: ctpSapphire},     // 
+	".stl":            {Icon: "\U000f0627", Color: ctpText},     // 󰘧
 	".stp":            {Icon: "\U000f0b00", Color: ctpYellow},   // 󰬀
 	".strings":        {Icon: "\U000f05ca", Color: ctpSapphire}, // 󰗊
 	".sty":            {Icon: "\ue69b", Color: ctpGreen},        // 
