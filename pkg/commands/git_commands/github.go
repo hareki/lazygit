@@ -57,6 +57,16 @@ func (self *GitHubCommands) ConfiguredBaseRemoteName() string {
 }
 
 func (self *GitHubCommands) SetConfiguredBaseRemoteName(remoteName string) error {
+	// An entry left on another remote could win over the new one when we read it back
+	for previous := self.ConfiguredBaseRemoteName(); previous != ""; previous = self.ConfiguredBaseRemoteName() {
+		unsetArgs := NewGitCmd("config").
+			Arg("--local", "--unset-all", fmt.Sprintf("remote.%s.gh-resolved", previous)).
+			ToArgv()
+		if err := self.cmd.New(unsetArgs).DontLog().Run(); err != nil {
+			return err
+		}
+	}
+
 	cmdArgs := NewGitCmd("config").
 		Arg("--local", "--add", fmt.Sprintf("remote.%s.gh-resolved", remoteName), "base").
 		ToArgv()

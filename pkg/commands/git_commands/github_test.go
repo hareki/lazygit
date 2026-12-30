@@ -5,8 +5,53 @@ import (
 
 	"github.com/jesseduffield/lazygit/pkg/commands/hosting_service"
 	"github.com/jesseduffield/lazygit/pkg/commands/models"
+	"github.com/jesseduffield/lazygit/pkg/commands/oscommands"
+	"github.com/jesseduffield/lazygit/pkg/gittest"
 	"github.com/stretchr/testify/assert"
 )
+
+func TestSetConfiguredBaseRemoteName(t *testing.T) {
+	cases := []struct {
+		name              string
+		configuredRemotes []string
+	}{
+		{
+			name:              "nothing configured",
+			configuredRemotes: nil,
+		},
+		{
+			name:              "another remote configured",
+			configuredRemotes: []string{"origin"},
+		},
+		{
+			name:              "several entries on several remotes",
+			configuredRemotes: []string{"origin", "upstream", "upstream"},
+		},
+	}
+
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			gittest.UseEmptyGitConfig(t)
+			gittest.UnsetGitRepoEnvVars(t)
+
+			fixture := repoFixture{t: t, dir: t.TempDir()}
+			fixture.git("init")
+			for _, remote := range c.configuredRemotes {
+				fixture.git("config", "--local", "--add", "remote."+remote+".gh-resolved", "base")
+			}
+			t.Chdir(fixture.dir)
+
+			cmd := oscommands.NewDummyOSCommand().Cmd
+			github := NewGitHubCommands(buildGitCommon(commonDeps{cmd: cmd}))
+			assert.NoError(t, github.SetConfiguredBaseRemoteName("upstream"))
+
+			assert.Equal(t, "upstream", github.ConfiguredBaseRemoteName())
+			output, err := cmd.New([]string{"git", "config", "--local", "--get-regexp", "gh-resolved"}).RunWithOutput()
+			assert.NoError(t, err)
+			assert.Equal(t, "remote.upstream.gh-resolved base\n", output)
+		})
+	}
+}
 
 func TestGetRepoInfoFromURL(t *testing.T) {
 	cases := []struct {
